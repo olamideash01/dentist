@@ -85,21 +85,3 @@ export const appointmentTimeSlots = [
   "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM",
   "4:00 PM", "5:00 PM"
 ];
-
-// Mock booking storage
-export const saveBooking = (bookingData) => {
-  const bookings = JSON.parse(localStorage.getItem('dentalBookings') || '[]');
-  const newBooking = {
-    ...bookingData,
-    id: Date.now(),
-    status: 'pending',
-    createdAt: new Date().toISOString()
-  };
-  bookings.push(newBooking);
-  localStorage.setItem('dentalBookings', JSON.stringify(bookings));
-  return newBooking;
-};
-
-export const getBookings = () => {
-  return JSON.parse(localStorage.getItem('dentalBookings') || '[]');
-};
