@@ -156,9 +156,9 @@ const Contact = () => {
                 />
               </div>
 
-              <button type="submit" className="btn-primary btn-full-width">
+              <button type="submit" className="btn-primary btn-full-width" disabled={isSubmitting}>
                 <Send size={18} />
-                Send Message
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>
