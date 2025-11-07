@@ -32,7 +32,7 @@ const BookingForm = () => {
     setFormData(prev => ({ ...prev, date: selectedDate }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!formData.name || !formData.phone || !formData.service || !formData.date || !formData.time) {
@@ -46,30 +46,45 @@ const BookingForm = () => {
 
     setIsSubmitting(true);
     
-    // Simulate booking save
-    setTimeout(() => {
-      const booking = saveBooking({
-        ...formData,
-        date: format(formData.date, 'PPP')
+    try {
+      // Send booking to backend
+      const response = await axios.post(`${API}/appointments`, {
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        service: formData.service,
+        date: format(formData.date, 'PPP'),
+        time: formData.time,
+        message: formData.message
       });
       
+      if (response.data.success) {
+        toast({
+          title: "Appointment Booked! 🎉",
+          description: response.data.message,
+        });
+        
+        // Reset form
+        setFormData({
+          name: '',
+          phone: '',
+          email: '',
+          service: '',
+          date: null,
+          time: '',
+          message: ''
+        });
+      }
+    } catch (error) {
+      console.error('Error booking appointment:', error);
       toast({
-        title: "Appointment Booked! 🎉",
-        description: `We'll confirm your appointment for ${format(formData.date, 'PPP')} at ${formData.time} shortly.`,
+        title: "Booking Failed",
+        description: error.response?.data?.detail || "Something went wrong. Please try again or call us directly.",
+        variant: "destructive"
       });
-      
-      // Reset form
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        service: '',
-        date: null,
-        time: '',
-        message: ''
-      });
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (
