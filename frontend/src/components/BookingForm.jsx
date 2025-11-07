@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { Calendar as CalendarIcon, Clock, User, Phone, Mail } from 'lucide-react';
-import { services, appointmentTimeSlots, saveBooking } from '../mockData';
+import { services, appointmentTimeSlots } from '../mockData';
 import { useToast } from '../hooks/use-toast';
 import { Calendar } from './ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { format } from 'date-fns';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const BookingForm = () => {
   const { toast } = useToast();
