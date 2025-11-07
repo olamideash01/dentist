@@ -72,10 +72,16 @@ async def get_appointment(appointment_id: str):
     """
     try:
         db = await get_db()
-        appointment = await db.appointments.find_one({"id": appointment_id})
+        appointment = await db.appointments.find_one({"id": appointment_id}, {"_id": 0})
         
         if not appointment:
             raise HTTPException(status_code=404, detail="Appointment not found")
+        
+        # Convert datetime objects to ISO strings
+        if 'createdAt' in appointment:
+            appointment['createdAt'] = appointment['createdAt'].isoformat()
+        if 'updatedAt' in appointment:
+            appointment['updatedAt'] = appointment['updatedAt'].isoformat()
         
         return {
             "success": True,
