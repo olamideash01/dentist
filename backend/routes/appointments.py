@@ -47,7 +47,14 @@ async def get_all_appointments():
     """
     try:
         db = await get_db()
-        appointments = await db.appointments.find().sort("createdAt", -1).to_list(1000)
+        appointments = await db.appointments.find({}, {"_id": 0}).sort("createdAt", -1).to_list(1000)
+        
+        # Convert datetime objects to ISO strings
+        for apt in appointments:
+            if 'createdAt' in apt:
+                apt['createdAt'] = apt['createdAt'].isoformat()
+            if 'updatedAt' in apt:
+                apt['updatedAt'] = apt['updatedAt'].isoformat()
         
         return {
             "success": True,
