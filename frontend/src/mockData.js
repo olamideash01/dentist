@@ -3,8 +3,8 @@
 export const clinicInfo = {
   name: "Sunverg Smiles Dental Care",
   tagline: "Your Trusted Partner for Healthy, Beautiful Smiles",
-  phone: "+234 123 456 7890",
-  email: "info@sunvergsmiles.com",
+  phone: "+234 915 984 2598",
+  email: "Ugbomasomtochukwu@gmail.com",
   address: "Everyday Complex, Home Services, Choba, Port Harcourt, Rivers State, Nigeria",
   hours: {
     weekdays: "Monday - Friday: 8:00 AM - 6:00 PM",
